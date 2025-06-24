@@ -1,0 +1,55 @@
+data:
+  name: KF
+  paths: ['/path/to/data/NS-Re500_T300_id0.npy'] 
+  Re: 500
+  offset: 0
+  total_num: 300
+  raw_res: [256, 256, 513]
+  n_data_samples: 100
+  data_res: [64, 64, 257]  # resolution in 1 second
+  pde_res: [64, 64, 129]   # resolution in 1 second
+  a_offset: 0
+  n_a_samples: 250
+  testoffset: 275
+  n_test_samples: 25
+  t_duration: 0.125
+  shuffle: True
+
+model:
+  layers: [64, 64, 64, 64, 64]
+  modes1: [12, 12, 12, 12]
+  modes2: [12, 12, 12, 12]
+  modes3: [12, 12, 12, 12]
+  fc_dim: 128
+  act: gelu
+  pad_ratio: [0, 0.125]
+  spectral_conv_weight_init_rescaler: 1.0
+  spectral_conv_weight_lr_rescaler: 1.0
+
+train:
+  batchsize: 2
+  start_iter: 0
+  num_iter: 50_001
+  base_lr: 0.001
+  grad_clip_value: -1  # -1 for no grad clip
+  scheduler: LinearDecayLR  # MultiStepLR
+  multi_step_lr:  # for MultiStepLR only
+    gamma: 0.5
+    milestones: [20_000, 40_000]
+  ic_loss: 0.0
+  f_loss: 0.0
+  xy_loss: 1.0
+  save_step: 10_000
+  eval_step: 20_00
+
+test:
+  batchsize: 1
+  data_res: [64, 64, 257]
+  ckpt: model-400.pt
+
+log:
+  logdir: ../output
+  entity: FNO-NS
+  project: FNO-NS
+  group: FNO-NS
+  name: FNO-NS

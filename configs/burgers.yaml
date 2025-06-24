@@ -1,0 +1,27 @@
+data:
+  datapath: '../data/burgers/burgers_data_R10.mat'
+  nx: 8192
+  sub: 8
+  offset: 0
+  n_sample: 1000
+
+model:
+  modes: [12, 12, 12, 12]
+  width: 64
+  layers: [64, 64, 64, 64, 64]
+  fc_dim: 128
+  act: 'gelu'
+  spectral_conv_weight_rescaler: 1.0
+
+train:
+  batchsize: 20
+  base_lr: 0.001
+  epochs: 500
+  step_size: 50
+  scheduler_gamma: 0.5
+  save_freq: 20
+
+log:
+  logdir: '../output'
+  project: 'FNO1D'
+  group: 'burgers'

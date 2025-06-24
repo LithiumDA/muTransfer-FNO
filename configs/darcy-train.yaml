@@ -1,0 +1,38 @@
+data:
+  name: 'Darcy'
+  datapath: '../data/darcy/piececonst_r421_N1024_smooth1.mat'
+  total_num: 1024
+  offset: 0
+  n_sample: 1000
+  nx: 421
+  sub: 4
+  pde_sub: 2
+
+model:
+  layers: [64, 64, 64, 64, 64]
+  modes1: [12, 12, 12, 12]
+  modes2: [12, 12, 12, 12]
+  fc_dim: 128
+  act: gelu
+  pad_ratio: 0.
+  spectral_conv_weight_rescaler: 1.0
+
+train:
+  batchsize: 20
+  epochs: 300
+  base_lr: 1e-4
+  scheduler: MultiStepLR  # MultiStepLR, LinearDecayLR, CosineAnnealingLR, CyclicLR, ConstantLR
+  multi_step_lr:  # for MultiStepLR only
+    gamma: 0.5
+    milestones: [100, 150, 200]
+  f_loss: 0.0  # 1.0 for PINO 
+  xy_loss: 5.0
+  save_dir: '../output'
+  save_name: 'model.pt'
+  adam_beta2: 0.999
+
+log:
+  print_log: 1
+  project: 'FNO2D'
+  group: Darcy
+  name: Darcy
