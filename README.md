@@ -2,7 +2,7 @@
 
 This is the official implementation for ICML 2025 paper [Maximal Update Parametrization and Zero-Shot Hyperparameter Transfer for Fourier Neural Operators]().
 
-Our code is based on the [PINO codebase](https://github.com/neuraloperator/physics_informed).
+Our code is based on the [PINO codebase](https://github.com/neuraloperator/physics_informed). Our dataset is available at [muTransfer-FNO-data](https://huggingface.co/datasets/LDA1020/muTransfer-FNO-data/tree/main).
 
 ### Examples
 To train FNO for Burgers' Equation, run `python train_fno_1d.py --config_path configs/burgers.yaml`.
